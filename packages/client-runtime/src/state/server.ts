@@ -1810,6 +1810,17 @@ export function createServerEnvironmentAtoms<R, E>(
   );
   const bumpMcpGateway = (registry: AtomRegistry.AtomRegistry, environmentId: EnvironmentId) =>
     Effect.sync(() => bumpMcpGatewayRevision(registry, environmentId));
+  // Limit updates arrive as turns spend usage, so they are the signal to re-estimate a thread.
+  const usageLimitsRevisionAtom = Atom.family((environmentId: EnvironmentId) =>
+    Atom.make((get) =>
+      JSON.stringify(
+        (get(providersValueAtom(environmentId)) ?? []).map((provider) => [
+          provider.instanceId,
+          provider.usageLimits?.windows.map((window) => [window.id, window.usedPercent]),
+        ]),
+      ),
+    ).pipe(Atom.withLabel(`environment-data:server:usage-limits-revision:${environmentId}`)),
+  );
   const lifecycleStateFamily = Atom.family((environmentId: EnvironmentId) =>
     runtime
       .atom(serverLifecycleStateChanges(environmentId), {
@@ -2252,6 +2263,12 @@ export function createServerEnvironmentAtoms<R, E>(
           ),
         );
       }),
+    }),
+    threadUsageEstimate: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:thread-usage-estimate",
+      tag: WS_METHODS.serverGetThreadUsageEstimate,
+      staleTimeMs: 60_000,
+      refreshTrigger: ({ environmentId }) => usageLimitsRevisionAtom(environmentId),
     }),
     resourceTelemetry: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
       label: "environment-data:server:resource-telemetry",
