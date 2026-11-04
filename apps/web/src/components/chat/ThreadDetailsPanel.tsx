@@ -312,7 +312,11 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
               <ThreadDetailsTasks plan={props.taskList} compact={density !== "full"} />
             ) : null,
           usage: visible.usage ? (
-            <AllProvidersUsage {...props.usage} environmentId={props.environmentId} />
+            <AllProvidersUsage
+              {...props.usage}
+              environmentId={props.environmentId}
+              threadId={props.isServerThread && !props.draftId ? props.threadId : null}
+            />
           ) : null,
           context:
             visible.context && props.usage.contextWindow ? (
