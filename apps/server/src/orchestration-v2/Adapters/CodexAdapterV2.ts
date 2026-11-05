@@ -1,3 +1,4 @@
+import * as PromptContext from "../../provider/PromptContext.ts";
 import { pipe } from "effect/Function";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import { brokenRuntimeError } from "../../provider/providerCompatibility.ts";
@@ -930,6 +931,7 @@ function codexCyberAccess(
     ?.capabilities?.optionDescriptors?.find((candidate) => candidate.id === "cyberAccessProgram");
   return descriptor?.type === "select" ? { defaultProgram: descriptor.currentValue } : undefined;
 }
+const encodePromptContextSettings = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 // Without an explicit effort Codex falls back to config.toml, which may name one the model rejects.
 function codexReasoningEffort(
@@ -2283,6 +2285,10 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
   // Codex restarts a thread's MCP servers on each resume, and an idle thread or app-server
   // is released after minutes, so a server that keeps failing would repeat its notice.
   const shownMcpStartupFailures = new Map<string, Map<string, string>>();
+  const contextStore = yield* PromptContext.make.pipe(
+    Effect.provideService(FileSystem.FileSystem, fileSystem),
+    Effect.provideService(ServerConfig, serverConfig),
+  );
 
   return ProviderAdapter.ProviderAdapterV2.of({
     instanceId: adapterOptions.instanceId,
@@ -8512,13 +8518,41 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
               });
             }
             // A turn/started notification may have registered and completed this turn already.
-            if ((yield* Ref.get(pendingRootTurns)).get(threadId) !== pendingTurn) return;
-            yield* registerRootTurn({
-              ...pendingTurn,
-              nativeTurnId: started.turn.id,
-              startedAt: codexTimestamp(started.turn.startedAt),
-              waitForNativeStart: started.turn.startedAt === null,
-            });
+            if ((yield* Ref.get(pendingRootTurns)).get(threadId) === pendingTurn) {
+              yield* registerRootTurn({
+                ...pendingTurn,
+                nativeTurnId: started.turn.id,
+                startedAt: codexTimestamp(started.turn.startedAt),
+                waitForNativeStart: started.turn.startedAt === null,
+              });
+            }
+            yield* contextStore
+              .capture({
+                threadId: turnInput.threadId,
+                runId: turnInput.runId,
+                ordinal: turnInput.runOrdinal,
+                capturedAt: DateTime.formatIso(yield* DateTime.now),
+                entries: [
+                  {
+                    source: "Codex turn settings",
+                    text: yield* encodePromptContextSettings({
+                      cwd: turnStartParams.cwd,
+                      model: turnStartParams.model,
+                      effort: turnStartParams.effort,
+                      approvalPolicy: turnStartParams.approvalPolicy,
+                      sandboxPolicy: turnStartParams.sandboxPolicy,
+                      collaborationMode: turnStartParams.collaborationMode,
+                    }),
+                  },
+                  ...Object.entries(turnStartParams.additionalContext ?? {}).map(
+                    ([source, entry]) => ({
+                      source,
+                      text: entry.value,
+                    }),
+                  ),
+                ],
+              })
+              .pipe(Effect.ignore({ log: true }));
           },
           (effect, turnInput) =>
             effect.pipe(
