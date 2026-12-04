@@ -134,8 +134,23 @@ if (-not $PublishBuilt) {
   $env:T3CODE_DESKTOP_VERSION = $version
   $env:T3CODE_DESKTOP_WSL_RUNTIME = $wslArchive
   Remove-Item Env:GITHUB_REPOSITORY -ErrorAction SilentlyContinue
+  # T3 Connect needs the public sign-in settings at build time. CI has no .env, so use the
+  # public example values; without them saved remote environments wait for sign-in forever.
+  $envFile = Join-Path $repo ".env"
+  if (-not (Test-Path -LiteralPath $envFile) -and -not $env:T3CODE_RELAY_URL) {
+    Copy-Item -LiteralPath (Join-Path $repo ".env.example") -Destination $envFile -ErrorAction Stop
+  }
+  $relayUrl = $env:T3CODE_RELAY_URL
+  if (-not $relayUrl) {
+    $relayUrl = Get-Content -LiteralPath $envFile | Where-Object { $_ -match '^T3CODE_RELAY_URL=' } |
+      ForEach-Object { ($_ -split '=', 2)[1].Trim() } | Select-Object -First 1
+  }
+  if (-not $relayUrl) { throw 'T3CODE_RELAY_URL is empty. T3 Connect would not work in this build.' }
   Get-ChildItem $releaseDir -File -ErrorAction SilentlyContinue | Remove-Item
   Run "Building the Windows installer ($version)" { vp run dist:desktop:win:x64 }
+  $serverBundle = Get-ChildItem (Join-Path $repo "apps\server\dist") -Filter *.mjs -Recurse |
+    Select-String -SimpleMatch $relayUrl -List | Select-Object -First 1
+  if (-not $serverBundle) { throw "The server bundle does not contain $relayUrl. T3 Connect would not work." }
   if ($CheckAdapters) {
     $checkedCommit = git rev-parse HEAD
     if ($LASTEXITCODE -ne 0) { throw 'Could not identify the checked commit.' }
