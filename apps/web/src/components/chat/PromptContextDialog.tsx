@@ -97,7 +97,7 @@ function PromptContextContents({ threadRef }: { threadRef: ScopedThreadRef }) {
               )
             }
           >
-            {isCopied ? gt("Copied") : gt("Copy context")}
+            {isCopied ? gt`Copied` : gt`Copy context`}
           </Button>
         )}
       </div>
@@ -109,7 +109,7 @@ function PromptContextContents({ threadRef }: { threadRef: ScopedThreadRef }) {
           <Select
             items={snapshots.map((item) => ({
               value: item.id,
-              label: gt("Turn {ordinal}", { ordinal: item.ordinal }),
+              label: gt`Turn ${{ ordinal: item.ordinal }}`,
             }))}
             value={snapshotId ?? snapshots[0]?.id}
             onValueChange={(value) => setSnapshotId(value ?? undefined)}
@@ -120,7 +120,7 @@ function PromptContextContents({ threadRef }: { threadRef: ScopedThreadRef }) {
             <SelectPopup>
               {snapshots.map((item) => (
                 <SelectItem key={item.id} value={item.id}>
-                  {gt("Turn {ordinal}", { ordinal: item.ordinal })}
+                  {gt`Turn ${{ ordinal: item.ordinal }}`}
                 </SelectItem>
               ))}
             </SelectPopup>
@@ -130,7 +130,7 @@ function PromptContextContents({ threadRef }: { threadRef: ScopedThreadRef }) {
       {snapshot ? (
         <>
           <p className="text-xs text-muted-foreground">
-            {gt("Captured {date}", { date: new Date(snapshot.capturedAt).toLocaleString() })}
+            {gt`Captured ${{ date: new Date(snapshot.capturedAt).toLocaleString() }}`}
           </p>
           {snapshot.entries.map((entry, index) => (
             <details

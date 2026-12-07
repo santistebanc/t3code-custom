@@ -76,17 +76,17 @@ function useTaskStatusLabel() {
   return (status: string) => {
     switch (status) {
       case "todo":
-        return gt("To do", { $context: "task status" });
+        return gt({ context: "task status" })`To do`;
       case "in_progress":
-        return gt("In progress", { $context: "task status" });
+        return gt({ context: "task status" })`In progress`;
       case "waiting":
-        return gt("Waiting", { $context: "task status" });
+        return gt({ context: "task status" })`Waiting`;
       case "review":
-        return gt("In review", { $context: "task status" });
+        return gt({ context: "task status" })`In review`;
       case "done":
-        return gt("Done", { $context: "task status" });
+        return gt({ context: "task status" })`Done`;
       case "dropped":
-        return gt("Dropped", { $context: "task status" });
+        return gt({ context: "task status" })`Dropped`;
       default:
         return status;
     }
@@ -102,7 +102,7 @@ function TaskCardBody({ state }: { state: TaskCardState }) {
       <div className="min-w-0">
         <p className="text-2xs text-muted-foreground">#{state.id}</p>
         {state.kind === "loading" ? (
-          <p className="mt-1 text-xs text-muted-foreground">{gt("Loading task…")}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{gt`Loading task…`}</p>
         ) : (
           <p className="mt-1 break-all text-xs text-muted-foreground">{state.url}</p>
         )}
