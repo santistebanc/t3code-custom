@@ -55,7 +55,11 @@ const text = (value: unknown): string => (typeof value === "string" ? value.trim
 
 /** The first two sentences, cut to a card's length. */
 export function shortTaskSummary(value: string): string {
-  const flat = value.replace(/\s+/g, " ").trim();
+  // A card shows plain text, so a Markdown link keeps only its label.
+  const flat = value
+    .replace(/\[([^\]\n]*)\]\([^)\s]*\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
   // A mark inside a word ("1.2") does not end a sentence.
   const sentences = flat.match(/(?:[^.!?]|[.!?](?!\s|$|[.!?]))+(?:[.!?]+|$)/g) ?? [flat];
   const two = sentences.slice(0, 2).join("").trim();
