@@ -90,6 +90,7 @@ import React, {
 } from "react";
 import { parseAssistantCitationHref } from "@t3tools/shared/assistantCitations";
 import { parseComposerContextHref } from "@t3tools/shared/composerContextReferences";
+import { parseTaskLinkHref } from "@t3tools/shared/taskLinks";
 import { parseThreadLinkHref } from "@t3tools/shared/threadLinks";
 import { AssistantCitationEmbed } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink } from "./chat/MarkdownThreadLink";
@@ -196,6 +197,7 @@ import {
 import { resolveLinkTarget } from "../browser/browserLinkTarget";
 import { PullRequestLinkPreview } from "./pullRequest/PullRequestLinkPreview";
 import { IssueLinkPreview, IssueLinkPreviewFallback } from "./issue/IssueLinkPreview";
+import { TaskLinkPreview } from "./task/TaskLinkPreview";
 import { MarkdownCodeBlock, SuspenseShikiCodeBlock } from "./chat/MarkdownCodeBlock";
 import { createMarkdownRenderer } from "./chat/markdownRenderer";
 import type { MarkdownExtensions, WordsHastOptions } from "../markdown/wordsHast";
@@ -459,6 +461,8 @@ function markdownServerConfigFields(config: ServerConfig | null) {
   return {
     pullRequestsEnabled: config !== null,
     issuesEnabled: config?.environment.capabilities.issues === true,
+    taskDashboardUrl:
+      config?.environment.capabilities.taskLinks === true ? config.settings.taskDashboardUrl : "",
     isMacOS: config?.environment.platform.os === "darwin",
     availableEditors: config?.availableEditors ?? NO_MARKDOWN_EDITORS,
     revealInFileManager:
@@ -475,6 +479,7 @@ function markdownServerConfigFieldsEqual(
   return (
     previous.pullRequestsEnabled === next.pullRequestsEnabled &&
     previous.issuesEnabled === next.issuesEnabled &&
+    previous.taskDashboardUrl === next.taskDashboardUrl &&
     previous.isMacOS === next.isMacOS &&
     previous.revealInFileManager === next.revealInFileManager &&
     previous.availableEditors.length === next.availableEditors.length &&
@@ -726,8 +731,14 @@ function useChatMarkdownState(
       },
     );
   };
-  const { pullRequestsEnabled, issuesEnabled, availableEditors, revealInFileManager, isMacOS } =
-    useAtomValue(markdownServerConfigFieldsAtom(environmentId));
+  const {
+    pullRequestsEnabled,
+    issuesEnabled,
+    taskDashboardUrl,
+    availableEditors,
+    revealInFileManager,
+    isMacOS,
+  } = useAtomValue(markdownServerConfigFieldsAtom(environmentId));
   const revealInFileManagerLabel =
     revealInFileManager === undefined
       ? undefined
@@ -1121,6 +1132,7 @@ function useChatMarkdownState(
     resolvedTheme,
     pullRequestsEnabled,
     issuesEnabled,
+    taskDashboardUrl,
     skills,
     threadRef,
     updateThreadPullRequestLink,
@@ -1292,6 +1304,7 @@ const CHAT_MARKDOWN_COMPONENTS = {
       resolveThreadPullRequest,
       pullRequestsEnabled,
       issuesEnabled,
+      taskDashboardUrl,
       updateThreadPullRequestLink,
       fileLinkChip,
       renderContextReference,
@@ -1544,6 +1557,15 @@ const CHAT_MARKDOWN_COMPONENTS = {
       );
       if (!faviconHost || !href) {
         return link;
+      }
+      const taskId =
+        environmentId !== null && taskDashboardUrl !== ""
+          ? parseTaskLinkHref(href, taskDashboardUrl)
+          : null;
+      if (taskId !== null && environmentId !== null) {
+        return (
+          <TaskLinkPreview link={link} originalUrl={href} target={{ environmentId, id: taskId }} />
+        );
       }
       if (pullRequestPreviewTarget !== null) {
         return (

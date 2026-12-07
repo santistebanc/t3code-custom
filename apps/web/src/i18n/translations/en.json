@@ -13027,5 +13027,17 @@
       "v": "v"
     },
     " more in Linked items"
-  ]
+  ],
+  "8c2ad07ae0885fef": "Task dashboard",
+  "fdf089c2a6ae0de6": "task dashboard tasks link card hover preview address url",
+  "e5bc63266a041e47": "Address of a task dashboard. Chat links to a task there, such as https://tasks.example.com/#task-12, show a card with the task's title, status and summary when you point at them. Leave empty to turn the cards off.",
+  "55262fd137600afe": "Clear the task dashboard address",
+  "e79cbf2918ccd7e5": "Task dashboard address",
+  "f355576803ad72f2": "To do",
+  "a01f46873734540d": "In progress",
+  "7cbba2991f5c883b": "Waiting",
+  "07ab1d9a3335b5e3": "In review",
+  "074a9c26877695e0": "Done",
+  "69dbb9cd619690fd": "Dropped",
+  "515179efab2ac588": "Loading task…"
 }

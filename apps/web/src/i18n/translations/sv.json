@@ -13025,5 +13025,17 @@
       "v": "v"
     },
     " till i Länkade objekt"
-  ]
+  ],
+  "8c2ad07ae0885fef": "Uppgiftspanel",
+  "fdf089c2a6ae0de6": "uppgiftspanel uppgift länk kort förhandsvisning adress url task dashboard",
+  "e5bc63266a041e47": "Adress till en uppgiftspanel. Chattlänkar till en uppgift där, till exempel https://tasks.example.com/#task-12, visar ett kort med uppgiftens titel, status och sammanfattning när du pekar på dem. Lämna tomt för att stänga av korten.",
+  "55262fd137600afe": "Rensa uppgiftspanelens adress",
+  "e79cbf2918ccd7e5": "Uppgiftspanelens adress",
+  "f355576803ad72f2": "Att göra",
+  "a01f46873734540d": "Pågår",
+  "7cbba2991f5c883b": "Väntar",
+  "07ab1d9a3335b5e3": "Under granskning",
+  "074a9c26877695e0": "Klar",
+  "69dbb9cd619690fd": "Avbruten",
+  "515179efab2ac588": "Läser in uppgift…"
 }

@@ -13018,5 +13018,17 @@
       "v": "v"
     },
     " mais em Itens vinculados"
-  ]
+  ],
+  "8c2ad07ae0885fef": "Painel de tarefas",
+  "fdf089c2a6ae0de6": "painel tarefas tarefa link cartão prévia endereço url task dashboard",
+  "e5bc63266a041e47": "Endereço de um painel de tarefas. Links do chat para uma tarefa desse painel, como https://tasks.example.com/#task-12, mostram um cartão com o título, o status e o resumo da tarefa ao passar o ponteiro. Deixe vazio para desativar os cartões.",
+  "55262fd137600afe": "Limpar o endereço do painel de tarefas",
+  "e79cbf2918ccd7e5": "Endereço do painel de tarefas",
+  "f355576803ad72f2": "A fazer",
+  "a01f46873734540d": "Em andamento",
+  "7cbba2991f5c883b": "Aguardando",
+  "07ab1d9a3335b5e3": "Em revisão",
+  "074a9c26877695e0": "Concluída",
+  "69dbb9cd619690fd": "Descartada",
+  "515179efab2ac588": "Carregando tarefa…"
 }

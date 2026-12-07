@@ -13013,5 +13013,17 @@
       "v": "v"
     },
     " más en Elementos vinculados"
-  ]
+  ],
+  "8c2ad07ae0885fef": "Panel de tareas",
+  "fdf089c2a6ae0de6": "panel tareas tarea enlace tarjeta vista previa dirección url task dashboard",
+  "e5bc63266a041e47": "Dirección de un panel de tareas. Los enlaces del chat a una tarea de ese panel, como https://tasks.example.com/#task-12, muestran una tarjeta con el título, el estado y el resumen de la tarea al pasar el puntero. Déjalo vacío para desactivar las tarjetas.",
+  "55262fd137600afe": "Borrar la dirección del panel de tareas",
+  "e79cbf2918ccd7e5": "Dirección del panel de tareas",
+  "f355576803ad72f2": "Pendiente",
+  "a01f46873734540d": "En curso",
+  "7cbba2991f5c883b": "En espera",
+  "07ab1d9a3335b5e3": "En revisión",
+  "074a9c26877695e0": "Hecha",
+  "69dbb9cd619690fd": "Descartada",
+  "515179efab2ac588": "Cargando tarea…"
 }

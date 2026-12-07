@@ -13018,5 +13018,17 @@
       "v": "v"
     },
     " de plus dans Éléments associés"
-  ]
+  ],
+  "8c2ad07ae0885fef": "Tableau des tâches",
+  "fdf089c2a6ae0de6": "tableau tâches tâche lien carte aperçu adresse url task dashboard",
+  "e5bc63266a041e47": "Adresse d’un tableau des tâches. Les liens du chat vers une tâche de ce tableau, comme https://tasks.example.com/#task-12, affichent une carte avec le titre, l’état et le résumé de la tâche au survol. Laissez vide pour désactiver les cartes.",
+  "55262fd137600afe": "Effacer l’adresse du tableau des tâches",
+  "e79cbf2918ccd7e5": "Adresse du tableau des tâches",
+  "f355576803ad72f2": "À faire",
+  "a01f46873734540d": "En cours",
+  "7cbba2991f5c883b": "En attente",
+  "07ab1d9a3335b5e3": "En revue",
+  "074a9c26877695e0": "Terminée",
+  "69dbb9cd619690fd": "Abandonnée",
+  "515179efab2ac588": "Chargement de la tâche…"
 }

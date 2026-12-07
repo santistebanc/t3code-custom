@@ -228,6 +228,7 @@ import {
   IssueUpdateInput,
   ThreadIssueKey,
 } from "./issue.ts";
+import { TaskLinkPreviewInput, TaskLinkPreviewResult } from "./taskLink.ts";
 import {
   GuestShareCreateError,
   GuestShareCreateInput,
@@ -712,6 +713,9 @@ export const WS_METHODS = {
   pullRequestsRequestReviewers: "pullRequests.requestReviewers",
   pullRequestsLabelCandidates: "pullRequests.labelCandidates",
   pullRequestsSetLabels: "pullRequests.setLabels",
+
+  // Task dashboard methods
+  tasksLinkPreview: "tasks.linkPreview",
 
   // Issue tracking methods
   issuesList: "issues.list",
@@ -1482,6 +1486,13 @@ const WsIssuesListRpc = Rpc.make(WS_METHODS.issuesList, {
   payload: IssueListInput,
   success: IssueListResult,
   error: IssueRpcError,
+});
+
+/** A task dashboard link's card; null when the server has no dashboard or cannot read the task. */
+const WsTasksLinkPreviewRpc = Rpc.make(WS_METHODS.tasksLinkPreview, {
+  payload: TaskLinkPreviewInput,
+  success: TaskLinkPreviewResult,
+  error: EnvironmentAuthorizationError,
 });
 
 const WsIssuesDetailRpc = Rpc.make(WS_METHODS.issuesDetail, {
@@ -2519,6 +2530,7 @@ export class RpcScopeAuthorization extends RpcMiddleware.Service<RpcScopeAuthori
 export const WsRpcGroup = RpcGroup.make(
   WsIssuesListRpc,
   WsIssuesDetailRpc,
+  WsTasksLinkPreviewRpc,
   WsIssuesCommentsRpc,
   WsIssuesTemplatesRpc,
   WsIssuesCandidatesRpc,

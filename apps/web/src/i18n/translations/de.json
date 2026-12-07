@@ -13018,5 +13018,17 @@
       "v": "v"
     },
     " weitere unter Verknüpfte Elemente"
-  ]
+  ],
+  "8c2ad07ae0885fef": "Aufgaben-Dashboard",
+  "fdf089c2a6ae0de6": "aufgaben dashboard aufgabe link karte vorschau adresse url task",
+  "e5bc63266a041e47": "Adresse eines Aufgaben-Dashboards. Chat-Links zu einer Aufgabe dort, etwa https://tasks.example.com/#task-12, zeigen beim Daraufzeigen eine Karte mit Titel, Status und Zusammenfassung der Aufgabe. Leer lassen, um die Karten auszuschalten.",
+  "55262fd137600afe": "Adresse des Aufgaben-Dashboards löschen",
+  "e79cbf2918ccd7e5": "Adresse des Aufgaben-Dashboards",
+  "f355576803ad72f2": "Offen",
+  "a01f46873734540d": "In Arbeit",
+  "7cbba2991f5c883b": "Wartet",
+  "07ab1d9a3335b5e3": "In Prüfung",
+  "074a9c26877695e0": "Erledigt",
+  "69dbb9cd619690fd": "Verworfen",
+  "515179efab2ac588": "Aufgabe wird geladen…"
 }

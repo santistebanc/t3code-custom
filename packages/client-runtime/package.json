@@ -339,6 +339,10 @@
       "types": "./src/state/providerInstanceDisplay.ts",
       "default": "./src/state/providerInstanceDisplay.ts"
     },
+    "./state/task-links": {
+      "types": "./src/state/taskLinks.ts",
+      "default": "./src/state/taskLinks.ts"
+    },
     "./state/issues": {
       "types": "./src/state/issues.ts",
       "default": "./src/state/issues.ts"
