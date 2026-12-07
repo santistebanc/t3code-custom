@@ -36,18 +36,16 @@ export function TaskDashboardSettings() {
   const scopeKey = targets.map((target) => target.environmentId).join(",");
 
   return (
-    <SettingsSection id="task-dashboard" title={gt("Task dashboard")}>
+    <SettingsSection id="task-dashboard" title={gt`Task dashboard`}>
       <SettingsRow
         {...setting("task-dashboard-url")}
-        description={gt(
-          "Address of a task dashboard. Chat links to a task there, such as https://tasks.example.com/#task-12, show a card with the task's title, status and summary when you point at them. Leave empty to turn the cards off.",
-        )}
+        description={gt`Address of a task dashboard. Chat links to a task there, such as https://tasks.example.com/#task-12, show a card with the task's title, status and summary when you point at them. Leave empty to turn the cards off.`}
         serverScoped
         settingKeys={["taskDashboardUrl"]}
         resetAction={
           mixed || settings.taskDashboardUrl !== "" ? (
             <SettingResetButton
-              ariaLabel={gt("Clear the task dashboard address")}
+              ariaLabel={gt`Clear the task dashboard address`}
               onClick={() => updateSettings({ taskDashboardUrl: "" })}
             />
           ) : null
@@ -55,11 +53,11 @@ export function TaskDashboardSettings() {
         control={
           <Input
             key={`${scopeKey}:${mixed}:${settings.taskDashboardUrl}`}
-            aria-label={gt("Task dashboard address")}
+            aria-label={gt`Task dashboard address`}
             type="url"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder={mixed ? gt("Mixed") : "https://tasks.example.com"}
+            placeholder={mixed ? gt`Mixed` : "https://tasks.example.com"}
             defaultValue={mixed ? "" : settings.taskDashboardUrl}
             onChange={() => {
               edited.current = true;

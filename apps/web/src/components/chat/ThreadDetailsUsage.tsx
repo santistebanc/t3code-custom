@@ -250,9 +250,7 @@ export function ThreadDetailsContext({
                 </span>
               ) : null}
               {threadRef ? (
-                <span className="text-muted-foreground">
-                  {gt("Click to inspect prompt context")}
-                </span>
+                <span className="text-muted-foreground">{gt`Click to inspect prompt context`}</span>
               ) : null}
             </>
           }

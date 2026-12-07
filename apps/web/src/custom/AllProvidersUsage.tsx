@@ -148,7 +148,7 @@ export function AllProvidersUsage({
   return (
     <ThreadDetailsSection
       headingId="thread-details-usage-heading"
-      title={gt("Usage limits")}
+      title={gt`Usage limits`}
       showHeading={false}
     >
       <div className="flex flex-col gap-1.5">
@@ -163,10 +163,10 @@ export function AllProvidersUsage({
           >
             <ChevronDownIcon className={cn(showAll && "rotate-180")} aria-hidden />
             {showAll
-              ? gt("Hide other accounts")
+              ? gt`Hide other accounts`
               : hidden === 1
-                ? gt("1 more account")
-                : gt("{count} more accounts", { count: hidden })}
+                ? gt`1 more account`
+                : gt`${{ count: hidden }} more accounts`}
           </Button>
         ) : null}
       </div>
@@ -238,7 +238,7 @@ function AccountUsageRow({
           />
         </span>
         {shownPrimary?.resetsAt || secondary?.resetsAt ? (
-          <RotateCwIcon aria-label={gt("Resets")} className="ms-1 size-3 shrink-0" />
+          <RotateCwIcon aria-label={gt`Resets`} className="ms-1 size-3 shrink-0" />
         ) : null}
         {shownPrimary ? (
           <ResetTime window={shownPrimary} now={now} className="font-medium text-foreground" />
@@ -270,7 +270,7 @@ function AccountUsageRow({
             render={
               <button
                 type="button"
-                aria-label={gt("{label}: usage by prompt", { label })}
+                aria-label={gt`${{ label }}: usage by prompt`}
                 className="block w-full cursor-pointer text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
               />
             }
@@ -422,10 +422,10 @@ function ResetTicketButton({
           }
         >
           {busy ? (
-            gt("Using…")
+            gt`Using…`
           ) : (
             <>
-              <TicketIcon aria-label={gt("Use a reset credit")} /> {credits.availableCount}
+              <TicketIcon aria-label={gt`Use a reset credit`} /> {credits.availableCount}
             </>
           )}
         </TooltipTrigger>
@@ -473,7 +473,7 @@ function PromptBreakdown({
         <span className="truncate text-muted-foreground">
           {label}
           {session?.threadPercent != null
-            ? gt(" · this thread ~{percent}", { percent: formatPercent(session.threadPercent) })
+            ? gt` · this thread ~${{ percent: formatPercent(session.threadPercent) }}`
             : ""}
         </span>
       </div>
@@ -483,7 +483,7 @@ function PromptBreakdown({
             {index === dividerIndex && session ? (
               <div className="my-1.5 flex items-center gap-1.5 text-2xs text-muted-foreground after:h-px after:flex-1 after:bg-border">
                 <RotateCwIcon aria-hidden className="size-2.5" />
-                {gt("Before {time}", { time: timeFormatter.format(Date.parse(session.startsAt)) })}
+                {gt`Before ${{ time: timeFormatter.format(Date.parse(session.startsAt)) }}`}
               </div>
             ) : null}
             <Tooltip>
@@ -496,7 +496,7 @@ function PromptBreakdown({
                 }
               >
                 <span className="truncate text-foreground/85">
-                  {prompt.title || gt("Untitled prompt")}
+                  {prompt.title || gt`Untitled prompt`}
                 </span>
                 <span className="h-1.5">
                   <span
@@ -517,21 +517,14 @@ function PromptBreakdown({
                 <div className="flex flex-col gap-0.5 tabular-nums">
                   {prompt.sessionPercent !== null ? (
                     <span className="text-foreground">
-                      {gt("~{percent} of session", {
-                        percent: formatPercent(prompt.sessionPercent),
-                      })}
+                      {gt`~${{ percent: formatPercent(prompt.sessionPercent) }} of session`}
                     </span>
                   ) : null}
                   <span className="text-muted-foreground">
-                    {gt("{input} in · {cached} cached · {written} written · {output} out", {
-                      input: formatTokens(prompt.inputTokens),
-                      cached: formatTokens(prompt.cachedInputTokens),
-                      written: formatTokens(prompt.cacheWriteTokens),
-                      output: formatTokens(prompt.outputTokens),
-                    })}
+                    {gt`${{ input: formatTokens(prompt.inputTokens) }} in · ${{ cached: formatTokens(prompt.cachedInputTokens) }} cached · ${{ written: formatTokens(prompt.cacheWriteTokens) }} written · ${{ output: formatTokens(prompt.outputTokens) }} out`}
                   </span>
                   <span className="text-muted-foreground">
-                    {gt("≈ ${cost} API-equivalent", { cost: prompt.costUsd.toFixed(2) })}
+                    {gt`≈ $${{ cost: prompt.costUsd.toFixed(2) }} API-equivalent`}
                   </span>
                 </div>
               </TooltipPopup>

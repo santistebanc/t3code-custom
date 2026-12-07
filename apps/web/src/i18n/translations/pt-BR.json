@@ -23046,5 +23046,18 @@
   "b04d07a7e53f477b": "O modelo do OpenRouter que transcreve seu ditado.",
   "e7099a2abf7a2773": "tts texto para fala ler em voz alta voz reprodução Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["Monitorando os pull requests ", ["references"]],
-  "8aa9ad39cfb09049": "O relay está limitando as atualizações de atividade do agente deste ambiente."
+  "8aa9ad39cfb09049": "O relay está limitando as atualizações de atividade do agente deste ambiente.",
+  "070eb7485f679cb5": "Redefine",
+  "57a5ad0ceedd3e65": "Painel de tarefas",
+  "6abcacde65eba61e": "painel tarefas tarefa link cartão prévia endereço url task dashboard",
+  "84f9369b47a4063e": "Endereço de um painel de tarefas. Links do chat para uma tarefa desse painel, como https://tasks.example.com/#task-12, mostram um cartão com o título, o status e o resumo da tarefa ao passar o ponteiro. Deixe vazio para desativar os cartões.",
+  "d55212fe44ddbceb": "Limpar o endereço do painel de tarefas",
+  "11ff38af770b17cc": "Endereço do painel de tarefas",
+  "f1e34cfd2b4e9e66": "A fazer",
+  "8d5ac77cc0f6921f": "Em andamento",
+  "aebcff444895315e": "Aguardando",
+  "8b845f0bdfddc5b7": "Em revisão",
+  "f6e71f2437c706bd": "Concluída",
+  "8babb543608e4713": "Descartada",
+  "c9f247aeee92117e": "Carregando tarefa…"
 }

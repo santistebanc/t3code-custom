@@ -23105,5 +23105,18 @@
   "b04d07a7e53f477b": "Das OpenRouter-Modell, das dein Diktat transkribiert.",
   "e7099a2abf7a2773": "tts text to speech sprachausgabe vorlesen sprechen stimme wiedergabe Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["Pull Requests ", ["references"], " werden beobachtet"],
-  "8aa9ad39cfb09049": "Das Relay begrenzt Agentenaktivitäts-Updates von dieser Umgebung."
+  "8aa9ad39cfb09049": "Das Relay begrenzt Agentenaktivitäts-Updates von dieser Umgebung.",
+  "070eb7485f679cb5": "Zurücksetzung",
+  "57a5ad0ceedd3e65": "Aufgaben-Dashboard",
+  "6abcacde65eba61e": "aufgaben dashboard aufgabe link karte vorschau adresse url task",
+  "84f9369b47a4063e": "Adresse eines Aufgaben-Dashboards. Chat-Links zu einer Aufgabe dort, etwa https://tasks.example.com/#task-12, zeigen beim Daraufzeigen eine Karte mit Titel, Status und Zusammenfassung der Aufgabe. Leer lassen, um die Karten auszuschalten.",
+  "d55212fe44ddbceb": "Adresse des Aufgaben-Dashboards löschen",
+  "11ff38af770b17cc": "Adresse des Aufgaben-Dashboards",
+  "f1e34cfd2b4e9e66": "Offen",
+  "8d5ac77cc0f6921f": "In Arbeit",
+  "aebcff444895315e": "Wartet",
+  "8b845f0bdfddc5b7": "In Prüfung",
+  "f6e71f2437c706bd": "Fertig",
+  "8babb543608e4713": "Verworfen",
+  "c9f247aeee92117e": "Aufgabe wird geladen…"
 }
