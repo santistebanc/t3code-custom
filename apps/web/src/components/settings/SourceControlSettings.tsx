@@ -36,6 +36,7 @@ import { m, type MessageResolver } from "../../i18n/messages";
 
 import { GitIcon, JujutsuIcon, type Icon } from "../Icons";
 import { IssueTrackerSettings } from "./IssueTrackerSettings";
+import { TaskDashboardSettings } from "./TaskDashboardSettings";
 import { SourceControlHostSettings } from "./SourceControlHostSettings";
 import { SourceControlAccountSettings } from "./SourceControlAccountSettings";
 import { SourceControlAppSignInSettings } from "./SourceControlAppSignInSettings";
@@ -651,6 +652,7 @@ export function SourceControlSettingsPanel() {
       {environmentId === null ? null : (
         <IssueTrackerSettings key={environmentId} environmentId={environmentId} />
       )}
+      <TaskDashboardSettings />
 
       <SourceControlWritingSettingsSection />
     </SettingsPageContainer>
