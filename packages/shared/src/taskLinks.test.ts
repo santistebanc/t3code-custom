@@ -56,6 +56,12 @@ describe("shortTaskSummary", () => {
     );
   });
 
+  it("shows a Markdown link as its label", () => {
+    expect(
+      shortTaskSummary("See [#761 Save pictures](https://tasks.example.com/#task-761). Done."),
+    ).toBe("See #761 Save pictures. Done.");
+  });
+
   it("cuts a long summary", () => {
     const summary = shortTaskSummary("x".repeat(400));
     expect(summary).toHaveLength(280);
