@@ -1355,6 +1355,13 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("linear jira issues tracker team api key connect bind project")],
   },
   {
+    id: "task-dashboard-url",
+    title: msg("Task dashboard"),
+    to: "/settings/source-control",
+    scope: "environment-defaults",
+    searchTerms: [msg("task dashboard tasks link card hover preview address url")],
+  },
+  {
     id: "source-control",
     title: msg("Source control"),
     to: "/settings/source-control",
